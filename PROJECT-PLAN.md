@@ -290,6 +290,15 @@ system, `format`, a weather REPL), found bugs and gaps that are not its own:
   from a script, so an agent can test prompts and REPLs as a person meets them;
   the skill's `console.md` teaches it.
 
+### Next: from the review of November 2026
+[Spec](specs/37-review-2026-11.md), proposed 2026-11-15: a code review found
+three defects (a check runs a file's macros and changes the image; a catch-all
+`guard` swallows Interrupt; a parameter's binding is shared by every process),
+three measured costs (`let` as a closure, `vector-ref` not inlined, tail calls
+allocating), and 78 of R7RS's 320 names unbound (`define-record-type`,
+`case-lambda`, many-list `map` among them). Four steps: the defects, speed, the
+standard, the smaller findings.
+
 ### Deferred: to pick up
 Work a spec put off, so it is not lost among the specs. Each item's id is the
 one in its spec's "Later" section; a suite (`tests/lisp/deferred.lisp`,
@@ -300,6 +309,8 @@ the owner drops one, it says why.
 | Id | What | From | Consider it when |
 |----|------|------|------------------|
 | L-35.1 | An MCP server hosted by a running image (the development image first), over Streamable HTTP, with evaluation and inspection tools | [specs/35-mcp-server.md](specs/35-mcp-server.md) §10 | the agent work of the north star begins, or an agent first needs to evaluate in the image; after spec 35 is built and used |
+| L-37.1 | Bytevectors, `#u8(...)`, the binary ports and UTF-8 conversions (22 R7RS names) | [specs/37-review-2026-11.md](specs/37-review-2026-11.md) §8 | a program needs binary data: networking from LISP (Phase 11.6) |
+| L-37.2 | `cond-expand`, `include`, `environment`, `interaction-environment`, `#!fold-case` | [specs/37-review-2026-11.md](specs/37-review-2026-11.md) §8 | a portable R7RS library is first wanted as it stands |
 | L-36.1 | Run the console scenario (`tests/console/repl.txt`) in CI on both runners | [specs/36-console-driver.md](specs/36-console-driver.md) §6 | **Done 2026-11-14**, in spec 36 (R-7) |
 | L-36.2 | An Enter typed after a key answer (`confirm`) is left in the input; on Linux it is glued to the next line | [specs/36-console-driver.md](specs/36-console-driver.md) §6 | **Done 2026-11-14**, in spec 36 (`rawOn` keeps `ICRNL` and `OPOST`) |
 
